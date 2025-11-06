@@ -1,4 +1,5 @@
 <?php
+// Definisi operasi dalam bentuk array fungsi anonim (arrow functions)
 $operasi = [
     'tambah' => fn($a, $b) => $a + $b,
     'kurang' => fn($a, $b) => $a - $b,
@@ -6,18 +7,27 @@ $operasi = [
     'bagi'   => fn($a, $b) => $b != 0 ? $a / $b : "Error: Tidak bisa dibagi 0",
 ];
 
+// Variabel awal
 $hasil = null;
 $angka1 = $angka2 = $op = '';
 
+// Jika form disubmit
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $angka1 = $_POST['angka1'];
     $angka2 = $_POST['angka2'];
-    $op = $_POST['operasi'];
+    $op     = $_POST['operasi'];
 
-    $hasil = $operasi[$op]($angka1, $angka2);
+    // Validasi agar input harus angka
+    if (!is_numeric($angka1) || !is_numeric($angka2)) {
+        $hasil = "Error: Input harus berupa angka!";
+    } elseif (!array_key_exists($op, $operasi)) {
+        $hasil = "Error: Operasi tidak valid!";
+    } else {
+        // Jalankan fungsi operasi sesuai pilihan
+        $hasil = $operasi[$op]((float)$angka1, (float)$angka2);
+    }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -79,6 +89,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-weight: bold;
             font-size: 18px;
             color: #333;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
@@ -87,8 +103,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <div class="kalkulator">
     <h2>Kalkulator Sederhana</h2>
     <form method="post">
-        <input type="number" name="angka1" placeholder="Angka pertama" required value="<?= htmlspecialchars($angka1) ?>">
-        <input type="number" name="angka2" placeholder="Angka kedua" required value="<?= htmlspecialchars($angka2) ?>">
+        <input type="number" step="any" name="angka1" placeholder="Angka pertama" required value="<?= htmlspecialchars($angka1) ?>">
+        <input type="number" step="any" name="angka2" placeholder="Angka kedua" required value="<?= htmlspecialchars($angka2) ?>">
         
         <select name="operasi" required>
             <option value="tambah" <?= $op === 'tambah' ? 'selected' : '' ?>>Tambah</option>
@@ -100,7 +116,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <button type="submit">Hitung</button>
     </form>
 
-    <?php if($hasil !== null): ?>
+    <?php if ($hasil !== null): ?>
         <div class="hasil">Hasil: <?= htmlspecialchars($hasil) ?></div>
     <?php endif; ?>
 </div>

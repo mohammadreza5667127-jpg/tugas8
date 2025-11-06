@@ -15,6 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -22,65 +23,75 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Kalkulator Sederhana</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #74ebd5, #9face6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
         }
-        .kalkulator {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
             text-align: center;
             width: 300px;
         }
-        .kalkulator h2 {
-            margin-bottom: 20px;
-            color: #333;
-        }
-        .kalkulator input, 
-        .kalkulator select, 
-        .kalkulator button {
-            width: 90%;
+
+        input[type="number"], select {
+            width: 100%;
             padding: 10px;
-            margin: 8px 0;
+            margin: 10px 0;
+            font-size: 16px;
             border-radius: 8px;
             border: 1px solid #ccc;
-            font-size: 16px;
         }
-        .kalkulator button {
-            background: #4CAF50;
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007BFF;
             color: white;
+            font-size: 16px;
             border: none;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: bold;
         }
-        .kalkulator button:hover {
-            background: #45a049;
+
+        button:hover {
+            background-color: #0056b3;
         }
+
         .hasil {
-            margin-top: 15px;
-            font-size: 18px;
+            margin-top: 20px;
             font-weight: bold;
-            color: #222;
+            font-size: 18px;
+            color: #333;
         }
     </style>
 </head>
 <body>
-    <div class="kalkulator">
+    <div class="container">
         <h2>Kalkulator Sederhana</h2>
         <form method="post">
-            <input type="number" name="angka1" placeholder="Masukkan angka pertama" required>
-            <input type="number" name="angka2" placeholder="Masukkan angka kedua" required>
+            <input type="number" name="angka1" required placeholder="Angka pertama" value="<?= isset($angka1) ? $angka1 : '' ?>">
+            <input type="number" name="angka2" required placeholder="Angka kedua" value="<?= isset($angka2) ? $angka2 : '' ?>">
             <select name="operasi">
-                <option value="tambah">Tambah (+)</option>
-                <option value="kurang">Kurang (-)</option>
-                <option value="kali">Kali (×)</option>
-                <option value="bagi">Bagi (÷)</option>
+                <option value="tambah" <?= (isset($op) && $op == "tambah") ? 'selected' : '' ?>>Tambah</option>
+                <option value="kurang" <?= (isset($op) && $op == "kurang") ? 'selected' : '' ?>>Kurang</option>
+                <option value="kali" <?= (isset($op) && $op == "kali") ? 'selected' : '' ?>>Kali</option>
+                <option value="bagi" <?= (isset($op) && $op == "bagi") ? 'selected' : '' ?>>Bagi</option>
             </select>
             <button type="submit">Hitung</button>
         </form>
-        <?php if(isset($has
+
+        <?php if(isset($hasil)): ?>
+            <div class="hasil">Hasil: <?= $hasil ?></div>
+        <?php endif; ?>
+    </div>
+</body>
+</html>
+
+
